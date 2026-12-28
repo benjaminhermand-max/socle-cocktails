@@ -885,7 +885,10 @@
       z.style.zoom = lo;
       return;
     }
-    var u = Math.min(window.innerWidth / 92, window.innerHeight / 46);
+    // Tablette tenue droite : deux colonnes en haut, la troisième en dessous
+    var haut = window.innerHeight > window.innerWidth * 1.05;
+    tableau.classList.toggle("tb-debout", haut);
+    var u = haut ? Math.min(window.innerWidth / 60, window.innerHeight / 66) : Math.min(window.innerWidth / 92, window.innerHeight / 46);
     page.style.fontSize = u + "px";
     var cols = page.querySelectorAll(".tb-col");
     function deborde() { for (var i = 0; i < cols.length; i++) if (cols[i].scrollHeight > cols[i].clientHeight + 1) return true; return false; }
@@ -913,14 +916,18 @@
     if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () {});
     route();
   }
-  function toucheTableau(e) {
+  function changerTableau(sens) {
     if (!tableau) return;
     var l = optsTableau.liste, i = l.indexOf(optsTableau.courant);
+    var x = l[(i + sens + l.length) % l.length];
+    history.replaceState(null, "", optsTableau.hash(x));
+    afficherTableau(x);
+  }
+  function toucheTableau(e) {
+    if (!tableau) return;
     if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
       e.preventDefault();
-      var x = l[(i + (e.key === "ArrowRight" ? 1 : -1) + l.length) % l.length];
-      history.replaceState(null, "", optsTableau.hash(x));
-      afficherTableau(x);
+      changerTableau(e.key === "ArrowRight" ? 1 : -1);
     } else if (e.key === "Escape" && !document.fullscreenElement) fermerTableau();
   }
   function ouvrirTableau(opts) {
@@ -929,10 +936,24 @@
     tableau.className = "tableau";
     tableau.setAttribute("role", "dialog");
     tableau.setAttribute("aria-label", "Fiche en plein écran");
-    tableau.innerHTML = '<div class="tb-barre"><span>' + (opts.aide || "← → changer de cocktail") + ' · Échap pour quitter</span>' +
+    tableau.innerHTML = '<div class="tb-barre"><span class="tb-aide-clavier">' + (opts.aide || "← → changer de cocktail") + ' · Échap pour quitter</span>' +
+      '<span class="tb-aide-doigt">Glisse le doigt pour changer de fiche</span>' +
+      '<button type="button" class="tb-fleche" data-sens="-1" aria-label="Fiche précédente">' + ICON_BACK + '</button>' +
+      '<button type="button" class="tb-fleche" data-sens="1" aria-label="Fiche suivante">' + ICON_NEXT + '</button>' +
       '<button type="button" class="tb-fermer" aria-label="Quitter le plein écran">✕</button></div><div class="tb-page"></div>';
     document.body.appendChild(tableau);
     tableau.querySelector(".tb-fermer").addEventListener("click", fermerTableau);
+    Array.prototype.forEach.call(tableau.querySelectorAll(".tb-fleche"), function (b) {
+      b.addEventListener("click", function () { changerTableau(+b.dataset.sens); });
+    });
+    // tablette : glisser le doigt vers la gauche ou la droite
+    var x0 = null, y0 = 0;
+    tableau.addEventListener("touchstart", function (e) { if (e.touches.length === 1) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; } }, { passive: true });
+    tableau.addEventListener("touchend", function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) changerTableau(dx < 0 ? 1 : -1);
+    }, { passive: true });
     document.addEventListener("keydown", toucheTableau);
     window.addEventListener("resize", ajusterTableau);
     afficherTableau(opts.courant);

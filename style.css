@@ -398,7 +398,15 @@ footer.site .signature span { display: inline-block; margin-top: 4px; letter-spa
 /* ---------- Mode tableau (ordinateur uniquement) ---------- */
 .btn-tableau { display: none; margin-top: 18px; align-items: center; gap: 10px; min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: var(--pill); color: var(--pill-ink); font: inherit; font-weight: 500; font-size: 15px; cursor: pointer; }
 .btn-tableau:hover { background: var(--gold); color: #1D1B18; }
-@media (min-width: 1000px) and (hover: hover) { .btn-tableau { display: inline-flex; } }
+@media (min-width: 700px) { .btn-tableau { display: inline-flex; } }
+.tb-fleche { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.tb-fleche:hover { background: var(--pill); color: var(--pill-ink); }
+.tb-aide-clavier { margin-right: auto; }
+.tb-aide-doigt { display: none; margin-right: auto; }
+@media (hover: none) {
+  .tb-aide-clavier { display: none; } .tb-aide-doigt { display: inline; }
+  .tb-fleche, .tb-fermer { width: 46px; height: 46px; }
+}
 
 .tableau { position: fixed; inset: 0; z-index: 100; background: var(--bg); color: var(--ink); display: flex; flex-direction: column; overflow: hidden; }
 .tb-barre { flex: none; display: flex; justify-content: flex-end; align-items: center; gap: 16px; padding: 10px 18px 0; font-size: 13px; color: var(--muted); }
@@ -756,3 +764,7 @@ html:not([data-choix]) .theme-btn .ti-auto { display: block; }
 .video-carte small { display: block; color: var(--muted); font-size: 14px; margin-top: 4px; }
 @media (prefers-reduced-motion: reduce) { .video-carte { transition: none; } }
 @media print { .videos { display: none; } }
+
+/* Plein écran sur tablette tenue droite */
+.tableau.tb-debout .tb-page, .tableau.tb-debout .tb-page.tb-alcool { grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1.6em 2em; padding: .6em 2em 1.6em; }
+.tableau.tb-debout .tb-c3 { grid-column: 1 / -1; }
