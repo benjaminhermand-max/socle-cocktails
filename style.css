@@ -741,3 +741,18 @@ html:not([data-choix]) .theme-btn .ti-auto { display: block; }
 }
 @media (max-width: 380px) { .theme-btn { padding: 0 10px; } .theme-btn .theme-l { display: none; } }
 @media print { .theme-btn { display: none; } }
+
+/* ---------- Vidéos animées en fin de fiche ---------- */
+.videos { padding: 4px 0 40px; }
+.videos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+.video-carte { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; text-decoration: none; color: var(--ink); transition: transform .18s ease, border-color .18s ease; }
+.video-carte:hover, .video-carte:focus-visible { border-color: var(--gold); transform: translateY(-2px); }
+.video-img { position: relative; display: block; aspect-ratio: 16 / 9; background: #2a0810; }
+.video-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.video-play { position: absolute; left: 14px; bottom: 14px; width: 56px; height: 56px; border-radius: 50%; background: var(--gold); color: #1D1B18; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 18px rgba(0,0,0,.3); }
+.video-play svg { width: 24px; height: 24px; margin-left: 4px; }
+.video-carte > span:last-child { padding: 12px 16px 14px; }
+.video-carte b { display: block; font-family: var(--display); font-weight: 400; font-size: 26px; line-height: 1.05; }
+.video-carte small { display: block; color: var(--muted); font-size: 14px; margin-top: 4px; }
+@media (prefers-reduced-motion: reduce) { .video-carte { transition: none; } }
+@media print { .videos { display: none; } }

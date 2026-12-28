@@ -153,6 +153,28 @@
     }).join("") + "</div></section>";
   }
 
+  /* ---------- Vidéos animées (dossier videos/) ---------- */
+  var VID = window.VIDEOS || {};
+  var VIDEOS_DE = {
+    "alcool/gin": ["gin"], "alcool/rhum": ["rhum"], "alcool/vodka": ["vodka"], "alcool/whisky": ["whisky"],
+    "alcool/vermouth": ["vermouths"], "alcool/champagne": ["champagne"], "alcool/tequila": ["tequila"],
+    "alcool/cognac": ["cognac-armagnac"], "alcool/bitter": ["bitters"], "alcool/cachaca": ["cachaca"],
+    "alcool/xeres": ["xeres"], "alcool/liqueurs": ["liqueurs", "cremes"],
+    "autre/quinquinas": ["quinquinas"], "autre/vins-de-liqueur": ["vins-de-liqueur"], "autre/vins-doux-naturels": ["vins-doux-naturels"],
+    "autre/anises": ["anises"], "autre/gentianes": ["gentianes"], "autre/armagnac": ["cognac-armagnac"],
+    "autre/calvados": ["calvados", "eaux-de-vie-de-fruits"]
+  };
+  function duree(d) { return Math.floor(d / 60) + " min " + String(d % 60).padStart(2, "0"); }
+  function blocVideo(cle) {
+    var l = (VIDEOS_DE[cle] || []).filter(function (id) { return VID[id]; });
+    if (!l.length) return "";
+    return '<section class="videos"><h2 class="h2">' + (l.length > 1 ? "En vidéo" : "La vidéo") + '</h2><div class="videos-grid">' + l.map(function (id) {
+      return '<a class="video-carte" href="videos/?r=' + encodeURIComponent("#/" + cle) + "#" + id + '"><span class="video-img"><img src="videos/apercus/' + id + '.jpg" alt="" loading="lazy">' +
+        '<span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></span></span>' +
+        "<span><b>" + esc(VID[id].n) + "</b><small>Vidéo animée · " + duree(VID[id].d) + "</small></span></a>";
+    }).join("") + "</div></section>";
+  }
+
   var ICON_BACK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';
   var ICON_ECRAN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8"/></svg>';
   var ICON_NEXT = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>';
@@ -348,7 +370,7 @@
         '<p class="intro">' + a.intro + "</p>" +
         '<button type="button" class="btn-tableau" id="btnTableau">' + ICON_ECRAN + "Afficher en plein écran</button></div>" +
         '<aside class="id-card"><h2 class="display">Carte d’identité</h2><dl>' + id + "</dl></aside></div>" +
-      '<div class="sections">' + a.sec.map(renderSection).join("") + "</div>" + voirAussi("alcool/" + a.s) + "</div>" +
+      '<div class="sections">' + a.sec.map(renderSection).join("") + "</div>" + blocVideo("alcool/" + a.s) + voirAussi("alcool/" + a.s) + "</div>" +
       '<section class="band"><div class="wrap section">' +
         '<div class="cocktails-head"><div><p class="eyebrow">Dans le Socle</p><h2 class="display">' + pluriel(list.length, "cocktail") + "</h2></div>" +
         '<div class="filters" role="group" aria-label="Filtrer les cocktails">' +
@@ -405,7 +427,7 @@
         '<p class="intro">' + a.intro + "</p>" +
         '<button type="button" class="btn-tableau" id="btnTableau">' + ICON_ECRAN + "Afficher en plein écran</button></div>" +
         '<aside class="id-card"><h2 class="display">Carte d’identité</h2><dl>' + id + "</dl></aside></div>" +
-      '<div class="sections">' + a.sec.map(renderSection).join("") + "</div>" + voirAussi("autre/" + a.s) + "</div>";
+      '<div class="sections">' + a.sec.map(renderSection).join("") + "</div>" + blocVideo("autre/" + a.s) + voirAussi("autre/" + a.s) + "</div>";
     document.getElementById("btnTableau").addEventListener("click", function () {
       ouvrirTableau({ liste: AU, courant: a, rendu: contenuTableauAlcool, classe: "tb-alcool", aide: "← → changer d’alcool",
         hash: function (x) { return "#/autre/" + x.s; } });

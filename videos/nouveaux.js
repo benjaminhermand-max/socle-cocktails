@@ -1,0 +1,39 @@
+// Champagne, cachaça et xérès (d'après les fiches de l'appli Socle des Cocktails)
+{const o={liq:'#f3dc8a',t:'CHAMPAGNE',u:'brut',lab:'#1f3d5a',cap:'#d8b23a'};
+film({id:'champagne',nom:'Le champagne',g:'A',t:['Le','champagne'],sub:'Vin effervescent · AOC Champagne',c1:'#1f3d5a',c2:'#f3d77a',obj:['raisin','raisinR','raisin','raisinR','raisin'],bout:o,cap:'Le champagne : un vin effervescent, dont les bulles naissent dans la bouteille.',scenes:[
+dessins('Trois cépages',[['raisin','Chardonnay','raisin blanc'],['raisinR','Pinot noir','raisin noir'],['raisinR','Pinot meunier','raisin noir']],['On utilise trois cépages : le chardonnay, un raisin blanc, et deux raisins noirs, le pinot noir et le pinot meunier.'],'#1f5a41',{n:'Les cépages'}),
+lieux('L’origine',[['craie','Reims','Montagne de Reims',C.bord],['vigne','Épernay','Vallée de la Marne','#1f3d5a']],['Le champagne est produit uniquement en Champagne, autour de Reims et d’Épernay.','C’est une appellation d’origine contrôlée : AOC Champagne.'],['#8fc0dc','#f3efe0']),
+fab([['Vin tranquille','On presse le raisin et on fait un vin blanc sans bulles : le vin tranquille.','presse',{obj:['raisin','raisinR'],jus:'#e6d87a'}],
+['Assemblage','On assemble des cépages et des années différentes : on obtient la cuvée.','cuve',{n0:.45,n1:.66,l0:'#e8dc8a',l1:'#efe2a0',verse:{liq:'#efe08e',t:'VIN',u:'autre année',lab:'#1f3d5a'}}],
+['Tirage','On met en bouteille avec du sucre et des levures : la liqueur de tirage.','bout',{...o,cap:'#2a2a2a'}],
+['Prise de mousse','En bouteille, les levures mangent le sucre : une deuxième fermentation crée les bulles.','mousse',{liq:'#f3e3a0',t:'CHAMPAGNE',u:'en cave',bul:1,levure:1,txt:'2e fermentation'}],
+['Remuage','Sur pupitre, on tourne les bouteilles tête en bas : le dépôt descend vers le goulot.','pupitre',{liq:'#f3e3a0',txt:'sur pupitre'}],
+['Dégorgement, dosage','On retire le dépôt, puis on ajoute la liqueur d’expédition, qui fixe le dosage en sucre.','mousse',{liq:'#f3dc8a',t:'CHAMPAGNE',u:'brut',bul:1,verse:{liq:'#e8b84a',t:'LIQUEUR',u:'d’expédition',lab:C.ambre}}]],'#16304a'),
+barres('Le dosage',[['Extra-brut',6,'0 à 6 g/l','#eef3d8'],['Brut',12,'moins de 12 g/l','#f2cf63'],['Demi-sec',50,'32 à 50 g/l','#e0a040'],['Doux',60,'plus de 50 g/l','#c8702a']],['Le dosage, c’est le sucre ajouté à la fin : extra-brut, brut, extra-dry, sec, demi-sec, doux…','Le brut, avec moins de 12 g de sucre par litre, est le plus servi.'],'#23455f',64),
+service({v:'flute',liq:'#f3e3a0',n:.78,bul:1,bg:'#1f3d5a',cap:'On sert le champagne bien frais, entre 6 et 8 °C, dans une flûte, sans glaçons.',l:[['6 à 8 °C','bien frais'],['Flûte','ou verre tulipe'],['Sans','glaçons']],k:{v:'flute',liq:'#e8b84a',n:.78,bul:1,nom:'En cocktail',cap:'Il entre dans le Champagne Cocktail, le French 75 et le Kir royal, avec la crème de cassis.',l:[['Champagne','Cocktail : sucre, bitters'],['French 75','gin, citron'],['Kir royal','crème de cassis']]}})]})}
+
+{const o={liq:'#eef4e8',t:'CACHAÇA',u:'canne à sucre',lab:'#1f7a4a',cap:'#ffd23a'};
+film({id:'cachaca',nom:'La cachaça',g:'D',t:['La','cachaça'],sub:'Eau-de-vie de plantes · Brésil',c1:'#1f7a4a',c2:'#ffd23a',obj:['canne','citronV','canne','sucre','citronV'],bout:o,cap:'La cachaça : l’eau-de-vie nationale du Brésil, faite avec le jus frais de la canne à sucre.',scenes:[
+famille(0,2,'La cachaça est une eau-de-vie de plantes, comme le rhum et la tequila.',1),
+lieux('L’origine',[['tropiques','Brésil','le seul pays producteur','#1f7a4a']],['La cachaça est produite uniquement au Brésil. C’est sa boisson nationale.'],['#58c0d0','#fdf0c4']),
+colonnes3('Cachaça ou rhum agricole ?',[['Cachaça','Brésil','canne',['Jus de canne frais','38 à 48 % vol.']],['Rhum agricole','Antilles','canne',['Jus de canne frais','Martinique, Guadeloupe']]],['Les deux sont faits avec le jus frais de la canne à sucre.','La cachaça se distingue par son origine, le Brésil, et par ses propres règles.'],'#7a3b12'),
+fab([['Broyage','On coupe et on broie la canne pour en extraire le jus frais.','presse',{obj:['canne'],jus:'#c9d070'}],
+['Fermentation','Les levures transforment le sucre du jus en alcool.','cuve',{n0:.6,l0:'#c9d070',l1:'#d8d47a',garde:['levure','levure','levure'],bul:1,j:[0,8]}],
+['Distillation','On distille, le plus souvent dans un alambic.','alambic',{liq:'#d8d47a',noms:1}],
+['Repos','Elle reste blanche, ou elle vieillit en fût de bois et prend de la couleur.','fut',{l0:'#eef6f7',l1:'#d8a24a',txt:'ou pas !'}],
+['Mise en bouteille','On ajoute de l’eau pour descendre entre 38 et 48 % vol., puis on met en bouteille.','bout',o]],'#14513a'),
+verres('Deux styles',[['Blanche','sans fût','#eef4ec','tul'],['Vieillie','en fût de bois','#d8a24a','tul']],['La cachaça blanche ne passe pas en fût. La cachaça vieillie prend la couleur du bois.'],{bg:'#7a2c22',bar:'#4a1a14',y:310}),
+service({v:'of',ice:1,liq:'#eaf2d8',n:.55,deco:'vert',bg:'#1f7a4a',cap:'La cachaça est surtout servie en Caipirinha : citron vert pilé, sucre, 4 cl de cachaça et glace pilée.',l:[['Citron vert','un demi, pilé'],['Sucre','une cuillère de bar'],['4 cl','de cachaça'],['Glace','pilée']],k:{v:'tul',liq:'#d8a24a',n:.36,nom:'Pure',cap:'Vieillie, elle se déguste aussi pure en digestif : 4 cl, dans un verre tulipe.',l:[['4 cl','la dose'],['Tulipe','pour les arômes'],['Ambiante','sans glaçons']]}})]})}
+
+{const o={liq:'#e8d27a',t:'XÉRÈS',u:'fino',lab:'#a5432f',cap:'#2a1a12'};
+film({id:'xeres',nom:'Le xérès',g:'A',t:['Le','xérès'],sub:'V.D.L · apéritif à base de vin',c1:'#7a3b12',c2:'#ffd86a',obj:['raisin','raisin','raisin','raisin','raisin'],bout:o,cap:'Le xérès, ou sherry : un vin de liqueur d’Andalousie, en Espagne.',scenes:[
+famille(0,1,'Le xérès est un vin de liqueur, ou V.D.L : un vin muté avec une eau-de-vie de vin.'),
+lieux('L’origine',[['bodega','Jerez','de la Frontera','#a5432f'],['mer','Sanlúcar','de Barrameda','#1c5f78'],['ville','El Puerto','de Santa María',C.vert]],['Le xérès vient d’Andalousie, au sud de l’Espagne. Les Anglais l’appellent sherry.','Il vieillit dans les bodegas de Jerez, de Sanlúcar et d’El Puerto de Santa María.']),
+fab([['Pressurage','On presse surtout le palomino, un raisin blanc.','presse',{obj:['raisin'],jus:'#e2d88a'}],
+['Fermentation','Le moût fermente jusqu’au bout : on obtient un vin blanc sec.','cuve',{n0:.6,l0:'#e2d88a',l1:'#e8dc9a',garde:['levure','levure','levure'],bul:1,j:[0,12]}],
+['Mutage','Après la fermentation, on ajoute une eau-de-vie de vin : c’est le mutage. Le fino monte à 15 % vol.','cuve',{n0:.6,n1:.7,l0:'#e8dc9a',verse:{liq:'#d98f2b',t:'EAU-DE-VIE',u:'de vin',lab:C.ambre},j:[12,15]}],
+['La flor','Pour le fino, un voile de levures, la flor, couvre le vin dans le fût et le protège de l’air.','fut',{l0:'#e8dc9a',l1:'#e8d27a',txt:'sous un voile : la flor'}],
+['La solera','Il vieillit en solera : on tire le vin des fûts du bas, puis on les complète avec ceux du dessus.','solera',{liq:'#e8d27a'}],
+['Mise en bouteille','On filtre, puis on met en bouteille.','bout',o]],'#4d2a14'),
+verres('Les styles',[['Fino','très sec, clair','#efe2a0','tul'],['Manzanilla','sec, salin','#f3e9b8','tul'],['Amontillado','ambré','#d8a24a','tul'],['Oloroso','foncé, puissant','#9a4a18','tul'],['Cream','doux','#5e2a12','tul']],['Du plus sec au plus doux : le fino et la manzanilla, l’amontillado, l’oloroso…','… et les xérès doux, comme le cream. Le Socle demande un fino.'],{bg:'#23455f',y:300}),
+service({v:'tul',liq:'#efe2a0',n:.4,bg:'#7a3b12',cap:'Le fino se sert bien frais, dans un petit verre tulipe, la copita : 6 cl.',l:[['6 cl','la dose'],['Bien frais','7 à 9 °C'],['Copita','petit verre tulipe']],k:{v:'tul',liq:'#efe2a0',n:.3,nom:'En cocktail',cap:'Dans le Socle, le fino entre dans le Bamboo, avec la même dose de vermouth dry.',l:[['3,5 cl','de fino'],['3,5 cl','de vermouth dry'],['2 traits','de bitters orange']]}})]})}

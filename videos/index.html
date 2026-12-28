@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Les alcools en vidéo</title>
+<meta name="theme-color" content="#2a0810">
+<link rel="stylesheet" href="polices.css">
+<style>
+:root{color-scheme:dark;--fond:#2a0810;--bande:#3a0c16;--or:#ffc93c;--creme:#fff3dc;--bouton:#571222}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bande);color:var(--creme);font:700 16px/1.4 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button{font:inherit;color:inherit}
+/* ----- galerie ----- */
+#lect{display:none}.lecture #lect{display:flex}.lecture #accueil{display:none}
+#accueil header{padding:32px max(16px,calc((100% - 1240px)/2)) 24px;background:var(--or);color:var(--fond)}
+#accueil section{padding:28px max(16px,calc((100% - 1240px)/2)) 36px}
+#accueil h1,#accueil h2{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+#accueil h1{font-size:clamp(34px,6vw,52px)}#accueil h2{font-size:30px;margin-bottom:16px}
+#accueil p{margin:8px 0 0;max-width:60ch}
+#accueil section+section{background:#1f4d3a}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:18px}
+.g a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;text-decoration:none;font-size:17px;align-items:baseline}
+.g canvas{grid-column:1/-1;width:100%;border-radius:14px;display:block;aspect-ratio:16/9}
+.g small{font-size:14px;font-variant-numeric:tabular-nums;color:#ffd98a}
+@media(max-width:600px){.g{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}.g a{font-size:15px;grid-template-columns:minmax(0,1fr)}.g canvas{border-radius:10px}}
+/* ----- lecteur ----- */
+#lect{flex-direction:column;height:100vh;height:100dvh;padding-top:env(safe-area-inset-top,0px)}
+#haut{display:flex;gap:12px;align-items:center;padding:4px max(10px,env(safe-area-inset-left,0px)) 4px 6px;background:var(--fond);min-height:52px}
+#retour{display:flex;align-items:center;gap:4px;min-height:44px;padding:0 12px 0 6px;border-radius:999px;text-decoration:none;font-size:15px;color:var(--or)}
+#retour svg{width:24px;height:24px}
+#nom{flex:1;font:400 22px "Lilita One",Impact,sans-serif;color:var(--creme);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:44px}
+#scene{flex:1;min-height:0;display:grid;place-items:center;position:relative;container-type:size;background:#14040a}
+#c{display:block;width:min(100cqw,177.78cqh);aspect-ratio:16/9;cursor:pointer;touch-action:manipulation}
+.port #c{width:min(100cqw,56.25cqh);aspect-ratio:9/16}
+#go{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;border:0;background:var(--or);color:var(--fond);cursor:pointer;display:grid;place-items:center;box-shadow:0 8px 0 rgba(0,0,0,.35)}
+#go svg{width:44px;margin-left:6px}#go[hidden]{display:none}
+#cmd{background:var(--fond);padding:8px max(12px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+.ligne{display:flex;align-items:center;gap:10px}
+#play,#plein{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:var(--or);color:var(--fond);cursor:pointer;display:grid;place-items:center}
+#plein{background:var(--bouton);color:var(--creme)}#plein[hidden]{display:none}
+#play .ip{display:none}.joue #play .ip{display:block}.joue #play .il{display:none}
+#play svg,#plein svg{width:22px;height:22px}
+#tm{flex:none;font-size:14px;font-variant-numeric:tabular-nums;color:#ffd98a;min-width:78px;text-align:center}
+#bar{flex:1;height:44px;margin:0;accent-color:var(--or);cursor:pointer;background:transparent}
+#chap{display:flex;gap:8px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none;scroll-snap-type:x proximity}
+#chap::-webkit-scrollbar{display:none}
+#chap button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:var(--bouton);color:var(--creme);cursor:pointer;font-size:15px;scroll-snap-align:center}
+#chap button[aria-current=true]{background:var(--or);color:var(--fond)}
+/* téléphone couché : la vidéo prend tout l'écran, les commandes apparaissent au toucher */
+.plat #haut{display:none}
+.plat #lect{padding-top:0}
+.plat #cmd{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(20,4,10,.92) 38%);padding-top:34px;transition:opacity .25s,transform .25s}
+.plat.joue:not(.cmd) #cmd{opacity:0;transform:translateY(20px);pointer-events:none}
+.plat #chap{display:none}
+@media(prefers-reduced-motion:reduce){.plat #cmd{transition:none}}
+</style></head><body>
+<div id="accueil"><header><h1>Les alcools en vidéo</h1><p>De petites vidéos pour comprendre les apéritifs et les digestifs : origine, fabrication et service.</p></header>
+<section><h2>Les apéritifs</h2><div class="g" id="A"></div></section>
+<section><h2>Les digestifs</h2><div class="g" id="D"></div></section></div>
+<div id="lect"><div id="haut"><a id="retour" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Retour</a><span id="nom"></span></div>
+<main id="scene"><canvas id="c" width="1920" height="1080" role="img"></canvas>
+<button id="go" aria-label="Lancer la vidéo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 2l17 10L4 22z"/></svg></button></main>
+<div id="cmd"><div class="ligne"><button id="play" aria-label="Lire"><svg class="il" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg><svg class="ip" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="3" width="5" height="18" rx="1.5"/><rect x="14" y="3" width="5" height="18" rx="1.5"/></svg></button>
+<input id="bar" type="range" min="0" step="0.05" value="0" aria-label="Position dans la vidéo"><span id="tm"></span>
+<button id="plein" aria-label="Plein écran" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+<nav id="chap" aria-label="Chapitres"></nav></div></div>
+<script src="dessins.js"></script><script src="moteur.js"></script><script src="vermouth.js"></script><script src="aperitifs.js"></script><script src="digestifs.js"></script><script src="nouveaux.js"></script><script src="lecteur.js"></script>
+</body></html>

@@ -96,10 +96,10 @@ window.ALCOOLS = [
 },
 {
   s: "xeres", n: "Xérès", titre: "Le Xérès", famille: "Vin de liqueur", img: "xeres.png",
-  intro: "Le xérès (sherry) est un vin de liqueur espagnol : un vin dont on a arrêté la fermentation par l’ajout d’une eau-de-vie, c’est le mutage.",
+  intro: "Le xérès (sherry) est un vin de liqueur espagnol : un vin blanc sec auquel on ajoute une eau-de-vie de vin après la fermentation, c’est le mutage.",
   id: [["Famille", "Apéritif à base de vin (A.B.V.) — vin de liqueur (V.D.L.)"], ["Origine", "Espagne, région de Jerez en Andalousie"], ["Degré", "15 à 22 % vol."], ["Marque commerciale", "Drysack"]],
   sec: [
-    { t: "Le mutage", steps: ["Les levures transforment le sucre du moût de raisin en alcool : c’est la fermentation alcoolique.", "On ajoute de l’alcool en début de fermentation : les levures s’arrêtent.", "On conserve ainsi une partie du sucre et on augmente le degré : on obtient un vin de liqueur."] },
+    { t: "Le mutage", steps: ["Les levures transforment tout le sucre du moût de raisin (surtout du palomino) en alcool : on obtient un vin blanc sec.", "Après la fermentation, on ajoute une eau-de-vie de vin : c’est le mutage. Il augmente le degré (environ 15 % vol. pour un fino).", "Le vin vieillit ensuite en fût, en solera. Les xérès doux (medium, cream) sont obtenus en l’assemblant avec des vins doux."] },
     { t: "Les principaux vins de liqueur", list: ["Pineau des Charentes (muté au cognac)", "Floc de Gascogne (muté à l’armagnac)", "Macvin du Jura (muté au marc du Jura)", "Porto", "Xérès"] },
     { t: "Fino, medium…", text: "Le Socle demande un xérès <b>fino</b>, le plus sec et le plus clair. Le Drysack illustre la famille, mais c’est un medium, plus doux." }
   ]
